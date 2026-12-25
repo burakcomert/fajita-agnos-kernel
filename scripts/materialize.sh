@@ -141,6 +141,7 @@ for p in "$PATCHES"/agnos-builder/*.patch; do
   echo "-- $(basename "$p")"
   patch -p1 -i "$p"
 done
+rm -f "$WORK/agnos/userspace/root/usr/comma/comma.sh.orig"
 
 cd "$WORK/agnos/agnos-kernel-sdm845"
 for p in "$PATCHES"/kernel/*.patch; do
