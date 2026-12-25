@@ -58,16 +58,19 @@ workflow 会强制写回并校验这些：
 | `CONFIG_SPECTRA_CAMERA=y` | 相机框架 |
 | `CONFIG_SCAN_UFS_QCOM=y` | UFS 存储 |
 
-## 刷入后还需要做的（cmdline）
+## Fajita 启动参数与安装
 
-AGNOS 启动需要在 boot.img 的 cmdline 里加：
+OnePlus 6T 的 ABL 会在运行时附加当前槽的 `root=PARTUUID=...` 和
+`init=/init`。Pixel Experience 13 实机的 `/proc/cmdline` 已确认这些参数，
+当前槽 A 的 `system_a` 对应 `/dev/block/sda13`，B 槽的 `system_b` 对应
+`/dev/block/sda14`。kernel header 不应硬编码一个槽的 root 路径；AGNOS
+rootfs 应写入与活动 boot slot 对应的 system slot。
 
-```
-init=/init          # AGNOS 的自定义 init，不是 Android init
-selinux=permissive  # 或 selinux=0
-```
+Ubuntu rootfs 的 PID 1 是 `/sbin/init`，因此 image build 应提供
+`/init -> /sbin/init` 符号链接，以匹配 ABL 的 `init=/init`。Fajita boot
+cmdline 还应包含 `androidboot.selinux=permissive`。
 
-这三条（含 IKCONFIG_PROC）是"内核能起但系统起不来"的常见原因。
+设备专用 A/B 安装步骤见 [docs/INSTALL-FAJITA.md](docs/INSTALL-FAJITA.md)。
 
 ## 构建平台
 

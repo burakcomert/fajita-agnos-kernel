@@ -69,4 +69,16 @@
 +       [ "$(cat /sys/class/input/input2/device/touch_count 2>/dev/null || echo 0)" -gt 4 ] 2>/dev/null; then
      echo "launching system reset, got taps"
      $RESET --tap-reset
-   elif ! mountpoint -q /data; then
+  elif ! mountpoint -q /data; then
+--- a/Dockerfile.agnos
++++ b/Dockerfile.agnos
+@@ -147,6 +147,10 @@
+ # Setup systemd services
+ COPY ./userspace/services.sh /tmp/agnos
+ RUN /tmp/agnos/services.sh
+ 
++# Fajita ABL supplies init=/init; expose Ubuntu's systemd init at that path.
++RUN ln -sfn /sbin/init /init
++
+ # Prefer ipv4 over ipv6
+ RUN echo "precedence ::ffff:0:0/96 100" >> /etc/gai.conf
