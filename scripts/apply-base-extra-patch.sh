@@ -101,6 +101,7 @@ chk "comma.sh applies the perf mode"  grep -q 'perf_mode.sh --from-config' "$TRE
 # the marker itself: everything downstream (services.sh gating, openpilot's
 # Fajita() selection, the units' ConditionPathExists) keys on this single line.
 chk "base_setup.sh contains 'touch /FAJITA'" grep -qE '^touch /FAJITA$' "$TREE/userspace/base_setup.sh"
+find "$TREE/userspace" \( -name '*.orig' -o -name '*.rej' \) -print
 chk "no .orig/.rej left behind"      bash -c "! find '$TREE/userspace' -name '*.orig' -o -name '*.rej' | grep -q ."
 test "$fail" -eq 0 || die "landed state does not match what 0003 claims (see PASS/FAIL above)"
 echo
