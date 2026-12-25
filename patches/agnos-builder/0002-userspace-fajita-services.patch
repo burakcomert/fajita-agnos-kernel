@@ -1,4 +1,4 @@
---- a/userspace/root/usr/comma/sound/sound_init.sh
+﻿--- a/userspace/root/usr/comma/sound/sound_init.sh
 +++ b/userspace/root/usr/comma/sound/sound_init.sh
 @@ -3,9 +3,20 @@
  /usr/comma/sound/adsp-start.sh
@@ -72,7 +72,7 @@
   elif ! mountpoint -q /data; then
 --- a/Dockerfile.agnos
 +++ b/Dockerfile.agnos
-@@ -147,6 +147,10 @@
+@@ -147,6 +147,9 @@
  # Setup systemd services
  COPY ./userspace/services.sh /tmp/agnos
  RUN /tmp/agnos/services.sh
